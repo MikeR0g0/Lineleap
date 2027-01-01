@@ -1,13 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#168cff"/><stop offset="1" stop-color="#0870ed"/></linearGradient>
- <linearGradient id="metal" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#d9eaff"/><stop offset="1" stop-color="#a9c9f4"/></linearGradient>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#168dff"/>
+    <stop offset=".52" stop-color="#087cff"/>
+    <stop offset="1" stop-color="#0870ee"/>
+  </linearGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2=".85" y2="1">
+    <stop offset="0" stop-color="#fff"/>
+    <stop offset=".52" stop-color="#e4f1ff"/>
+    <stop offset="1" stop-color="#b5d2f8"/>
+  </linearGradient>
+  <filter id="lift" x="-20%" y="-20%" width="140%" height="150%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="5"/>
+    <feOffset dy="5"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
 </defs>
-<rect x="14" y="14" width="484" height="484" rx="112" fill="#004bb8" opacity=".35" filter="url(#shadow)"/>
-<rect x="16" y="16" width="480" height="480" rx="110" fill="url(#bg)"/>
-<path d="M140 124h82l-43 224h101l-15 72H79z" fill="#0756c2" opacity=".4" transform="translate(0 7)"/>
-<path d="M140 116h82l-43 224h101l-15 72H79z" fill="url(#metal)" stroke="#f7fbff" stroke-width="5" stroke-linejoin="round"/>
-<path d="M306 92h79l-34 178h77l-14 70H258z" fill="#0756c2" opacity=".38" transform="translate(0 7)"/>
-<path d="M306 84h79l-34 178h77l-14 70H258z" fill="url(#metal)" stroke="#f7fbff" stroke-width="5" stroke-linejoin="round"/>
+<rect x="17" y="17" width="478" height="478" rx="132" fill="url(#blue)" stroke="#48a4ff" stroke-width="5"/>
+<g filter="url(#lift)" stroke="#f8fbff" stroke-width="5" stroke-linejoin="round">
+  <path d="M143 119h82l-42 222h101l-15 72H80z" fill="url(#silver)"/>
+  <path d="M307 87h78l-34 176h77l-14 70H259z" fill="url(#silver)"/>
+</g>
 </svg>
