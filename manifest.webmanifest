@@ -1,0 +1,12 @@
+{
+  "name": "LineLeap",
+  "short_name": "LineLeap",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1b3a",
+  "theme_color": "#0b1b3a",
+  "icons": [
+    { "src": "assets/lineleap-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
