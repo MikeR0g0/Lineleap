@@ -133,13 +133,15 @@ button{font:inherit;color:inherit}
 .venue-list{gap:8px}
 .venue{gap:12px;padding:7px 12px 7px 8px;border-radius:14px;background:rgba(72,101,137,.38);border-color:rgba(170,195,226,.36)}
 .thumb{width:52px;height:52px;border-radius:9px;background-size:cover;background-position:center;box-shadow:0 1px 6px rgba(0,0,0,.28)}
-.thumb svg{opacity:0}
+/* Venue photography with the venue marks retained as a subtle foreground layer. */
+.thumb{position:relative;background-color:#26364a}
+.thumb svg{opacity:.92;mix-blend-mode:screen;position:relative;z-index:1}
 .venue:nth-child(1) .thumb{background-image:url("https://www.thelantern.com/projects/files/2020/02/IMG_6475.jpg?w=640")}
-.venue:nth-child(2) .thumb{background-image:url("https://www.ethylandtank.com/img/scene-1.jpg")}
+.venue:nth-child(2) .thumb{background-image:url("https://www.thelantern.com/files/2021/04/IMG_6488-1.jpg")}
 .venue:nth-child(3) .thumb{background-image:url("https://img.p2bars.com/d17/2509/24877082900137.webp")}
 .venue:nth-child(4) .thumb{background-image:url("https://static.spotapps.co/spots/22/31b2832cff475e9ffefe677b2320df/%3Aoriginal")}
 .venue:nth-child(5) .thumb{background-image:url("https://www.thelantern.com/files/2022/09/The-Horseshoe.jpg")}
-.venue:nth-child(6) .thumb{background-image:url("https://img.p.mapq.st/?q=75&url=https%3A%2F%2Fs3-media0.fl.yelpcdn.com%2Fbphoto%2FQxpUcKcl3ZXqyv9ZgLAMRQ%2Fl.jpg&w=640")}
+.venue:nth-child(6) .thumb{background-image:url("https://static.wixstatic.com/media/682e26_4dc891ac2dd64892a744298ab8fd045a~mv2.png/v1/fill/w_564%2Ch_887%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/682e26_4dc891ac2dd64892a744298ab8fd045a~mv2.png")}
 .venue-name{font-size:20px;font-weight:600}
 .venue-addr{font-size:14px;margin-top:4px}
 .tabbar{background:rgba(7,22,42,.88);border-top-color:rgba(190,210,240,.08)}
