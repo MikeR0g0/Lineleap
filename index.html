@@ -219,14 +219,14 @@ button{font:inherit;color:inherit}
               <div class="pass-top">
                 <div>
                   <div class="pass-venue">Midway</div>
-                  <div class="pass-type">LineSkip (Thurs)</div>
+                  <div class="pass-type">LineSkip (Fri)</div>
                 </div>
-                <div class="qty-pill">Qty 1</div>
+                <div class="qty-pill">Qty 4</div>
               </div>
               <div class="qr-wrap"><div class="qr-box" data-pass="0"><svg class="qr" data-qr="0" aria-label="QR code"></svg></div></div>
               <div class="pass-bottom">
                 <div><div class="lbl">Passholder</div><div class="val" data-holder>Michael Rogowski</div></div>
-                <div><div class="lbl">Expires at</div><div class="val">Jan 1, 4:00 AM</div></div>
+                <div><div class="lbl">Expires at</div><div class="val">Jan 2, 4:00 AM</div></div>
               </div>
             </article>
           </div>
@@ -237,9 +237,73 @@ button{font:inherit;color:inherit}
                   <div class="pass-venue">Ethyl &amp; Tank</div>
                   <div class="pass-type">LineSkip (Fri)</div>
                 </div>
-                <div class="qty-pill">Qty 1</div>
+                <div class="qty-pill">Qty 4</div>
               </div>
               <div class="qr-wrap"><div class="qr-box" data-pass="1"><svg class="qr" data-qr="1" aria-label="QR code"></svg></div></div>
+              <div class="pass-bottom">
+                <div><div class="lbl">Passholder</div><div class="val" data-holder>Michael Rogowski</div></div>
+                <div><div class="lbl">Expires at</div><div class="val">Jan 2, 4:00 AM</div></div>
+              </div>
+            </article>
+          </div>
+          <div class="slide">
+            <article class="pass-card" data-pass="2">
+              <div class="pass-top">
+                <div>
+                  <div class="pass-venue">Big Bar Rooftop</div>
+                  <div class="pass-type">LineSkip (Fri)</div>
+                </div>
+                <div class="qty-pill">Qty 4</div>
+              </div>
+              <div class="qr-wrap"><div class="qr-box" data-pass="2"><svg class="qr" data-qr="2" aria-label="QR code"></svg></div></div>
+              <div class="pass-bottom">
+                <div><div class="lbl">Passholder</div><div class="val" data-holder>Michael Rogowski</div></div>
+                <div><div class="lbl">Expires at</div><div class="val">Jan 2, 4:00 AM</div></div>
+              </div>
+            </article>
+          </div>
+          <div class="slide">
+            <article class="pass-card" data-pass="3">
+              <div class="pass-top">
+                <div>
+                  <div class="pass-venue">The O on Lane</div>
+                  <div class="pass-type">LineSkip (Fri)</div>
+                </div>
+                <div class="qty-pill">Qty 4</div>
+              </div>
+              <div class="qr-wrap"><div class="qr-box" data-pass="3"><svg class="qr" data-qr="3" aria-label="QR code"></svg></div></div>
+              <div class="pass-bottom">
+                <div><div class="lbl">Passholder</div><div class="val" data-holder>Michael Rogowski</div></div>
+                <div><div class="lbl">Expires at</div><div class="val">Jan 2, 4:00 AM</div></div>
+              </div>
+            </article>
+          </div>
+          <div class="slide">
+            <article class="pass-card" data-pass="4">
+              <div class="pass-top">
+                <div>
+                  <div class="pass-venue">The Horseshoe</div>
+                  <div class="pass-type">LineSkip (Fri)</div>
+                </div>
+                <div class="qty-pill">Qty 4</div>
+              </div>
+              <div class="qr-wrap"><div class="qr-box" data-pass="4"><svg class="qr" data-qr="4" aria-label="QR code"></svg></div></div>
+              <div class="pass-bottom">
+                <div><div class="lbl">Passholder</div><div class="val" data-holder>Michael Rogowski</div></div>
+                <div><div class="lbl">Expires at</div><div class="val">Jan 2, 4:00 AM</div></div>
+              </div>
+            </article>
+          </div>
+          <div class="slide">
+            <article class="pass-card" data-pass="5">
+              <div class="pass-top">
+                <div>
+                  <div class="pass-venue">Victory Lap - Columbus</div>
+                  <div class="pass-type">LineSkip (Fri)</div>
+                </div>
+                <div class="qty-pill">Qty 4</div>
+              </div>
+              <div class="qr-wrap"><div class="qr-box" data-pass="5"><svg class="qr" data-qr="5" aria-label="QR code"></svg></div></div>
               <div class="pass-bottom">
                 <div><div class="lbl">Passholder</div><div class="val" data-holder>Michael Rogowski</div></div>
                 <div><div class="lbl">Expires at</div><div class="val">Jan 2, 4:00 AM</div></div>
@@ -253,7 +317,7 @@ button{font:inherit;color:inherit}
       <div class="hint-wrap">Show pass to door staff to redeem. Only door staff should redeem.</div>
       <button class="btn btn-staff" id="staffBtn">I am the venue staff or bartender</button>
       <button class="btn btn-redeem" id="redeemBtn">How to redeem this pass</button>
-      <div class="dots" id="dots"><button class="dot on" data-dot="0" aria-label="Pass 1"></button><button class="dot" data-dot="1" aria-label="Pass 2"></button></div>
+      <div class="dots" id="dots"><button class="dot on" data-dot="0" aria-label="Pass 1"></button><button class="dot" data-dot="1" aria-label="Pass 2"></button><button class="dot" data-dot="2" aria-label="Pass 3"></button><button class="dot" data-dot="3" aria-label="Pass 4"></button><button class="dot" data-dot="4" aria-label="Pass 5"></button><button class="dot" data-dot="5" aria-label="Pass 6"></button></div>
     </section>
 
     <!-- ================= POINTS ================= -->
@@ -380,7 +444,7 @@ button{font:inherit;color:inherit}
 
   /* ---------- pass carousel ---------- */
   function setPass(i, silent) {
-    state.pass = ((i % 2) + 2) % 2;
+    state.pass = ((i % 6) + 6) % 6;
     $('#track').style.transform = 'translateX(-' + (state.pass * 100) + '%)';
     $$('#dots .dot').forEach(function (d, k) { d.classList.toggle('on', k === state.pass); });
     if (!silent) drawQR(state.pass, true);
@@ -518,6 +582,10 @@ button{font:inherit;color:inherit}
   setPass(0, true);
   drawQR(0, false);
   drawQR(1, false);
+  drawQR(2, false);
+  drawQR(3, false);
+  drawQR(4, false);
+  drawQR(5, false);
   tickClock();
   setInterval(tickClock, 500);
   setInterval(function () {
