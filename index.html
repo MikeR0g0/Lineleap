@@ -133,9 +133,9 @@ button{font:inherit;color:inherit}
 .venue-list{gap:8px}
 .venue{gap:12px;padding:7px 12px 7px 8px;border-radius:14px;background:rgba(72,101,137,.38);border-color:rgba(170,195,226,.36)}
 .thumb{width:52px;height:52px;border-radius:9px;background-size:cover;background-position:center;box-shadow:0 1px 6px rgba(0,0,0,.28)}
-/* Venue photography with the venue marks retained as a subtle foreground layer. */
-.thumb{position:relative;background-color:#26364a}
-.thumb svg{opacity:.92;mix-blend-mode:screen;position:relative;z-index:1}
+/* Show venue photography instead of the old opaque hand-drawn SVG logos. */
+.thumb{position:relative;background-color:#26364a;background-size:cover;background-position:center}
+.thumb svg{display:none}
 .venue:nth-child(1) .thumb{background-image:url("https://www.thelantern.com/projects/files/2020/02/IMG_6475.jpg?w=640")}
 .venue:nth-child(2) .thumb{background-image:url("https://www.thelantern.com/files/2021/04/IMG_6488-1.jpg")}
 .venue:nth-child(3) .thumb{background-image:url("https://img.p2bars.com/d17/2509/24877082900137.webp")}
