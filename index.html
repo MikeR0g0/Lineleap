@@ -1,0 +1,521 @@
+<!-- height: 844; width: 390 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1b3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LineLeap">
+<title>LineLeap</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:#050b18;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit}
+.app{position:relative;height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;background:radial-gradient(120% 60% at 50% 0%,#17325f 0%,#0f2349 30%,#0b1a3a 55%,#081429 100%)}
+.app::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.55;background-image:radial-gradient(1.1px 1.1px at 22% 12%,rgba(255,255,255,.8) 50%,transparent 52%),radial-gradient(.9px .9px at 68% 22%,rgba(255,255,255,.6) 50%,transparent 52%),radial-gradient(1.2px 1.2px at 44% 45%,rgba(255,255,255,.55) 50%,transparent 52%),radial-gradient(.9px .9px at 86% 62%,rgba(255,255,255,.65) 50%,transparent 52%),radial-gradient(1.1px 1.1px at 10% 74%,rgba(255,255,255,.5) 50%,transparent 52%),radial-gradient(.8px .8px at 58% 88%,rgba(255,255,255,.5) 50%,transparent 52%),radial-gradient(1px 1px at 92% 38%,rgba(255,255,255,.45) 50%,transparent 52%);background-size:280px 280px}
+.scroll{position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.screen{display:none;flex-direction:column;min-height:100%;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 16px}
+.screen.active{display:flex;animation:screenIn .22s ease}
+@keyframes screenIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+:root{--muted:#9db1cb;--card:rgba(62,93,139,.44);--stroke:rgba(142,176,226,.4)}
+
+/* ---------- Venues screen ---------- */
+.city-head{position:relative;margin:-4px -14px 2px;padding:2px 14px 0}
+.city-banner{position:absolute;left:14px;right:14px;top:2px;height:70px;border-radius:12px;background:linear-gradient(90deg,#d6111f 0%,#e8471f 16%,#f6c02e 30%,#fff7e6 42%,#e9e2d2 50%,#f2a41e 60%,#e84a1d 72%,#c40f1c 88%,#8f0a16 100%);filter:blur(11px) saturate(1.2);opacity:.85;transform:scale(1.03);-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%)}
+.city-row{position:relative;display:flex;align-items:center;justify-content:space-between;padding:8px 2px 26px}
+.city-btn{display:flex;align-items:center;gap:7px;border:0;background:none;color:#fff;font-size:21px;font-weight:600;letter-spacing:.1px;padding:0;cursor:pointer;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.city-btn svg{margin-top:2px;opacity:.95}
+.send-btn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.16);display:grid;place-items:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;padding:0}
+.send-btn:active,.city-btn:active{transform:scale(.96)}
+.sec{font-size:21px;font-weight:700;letter-spacing:.1px;margin:16px 2px 10px}
+.event-card{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--stroke);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.event-info{flex:1;min-width:0}
+.event-title{font-size:17px;line-height:1.3;font-weight:500;letter-spacing:.1px}
+.event-sub{font-size:14px;color:var(--muted);margin-top:7px;letter-spacing:.1px}
+.poster{width:84px;height:84px;flex:none;border-radius:8px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.poster svg,.thumb svg{display:block;width:100%;height:100%}
+.venue-list{display:flex;flex-direction:column;gap:10px}
+.venue{display:flex;align-items:center;gap:13px;width:100%;padding:8px 12px 8px 8px;border-radius:14px;background:var(--card);border:1px solid var(--stroke);text-align:left;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .12s ease,background .12s ease}
+.venue:active{transform:scale(.985);background:rgba(78,110,160,.52)}
+.thumb{width:48px;height:48px;border-radius:9px;overflow:hidden;flex:none;box-shadow:0 1px 6px rgba(0,0,0,.3)}
+.venue-meta{min-width:0}
+.venue-name{font-size:21px;font-weight:600;line-height:1.15;letter-spacing:.1px;display:block}
+.venue-addr{font-size:14.5px;color:var(--muted);margin-top:4px;display:block;letter-spacing:.1px}
+
+/* ---------- My Passes screen ---------- */
+.passes-head{display:flex;align-items:baseline;justify-content:space-between;padding:2px 4px 0;margin-bottom:18px}
+.passes-head h1{margin:0;font-size:26px;font-weight:600;letter-spacing:.2px}
+.clock{font-size:16.5px;color:#a6b9d3;letter-spacing:.1px;font-variant-numeric:tabular-nums}
+.carousel{margin:0 -14px;touch-action:pan-y}
+.track{display:flex;width:100%;transition:transform .34s cubic-bezier(.22,.9,.3,1)}
+.slide{flex:0 0 100%;padding:0 14px}
+.pass-card{position:relative;overflow:hidden;border-radius:18px;padding:12px 14px;background:radial-gradient(120% 80% at 18% 0%,#45adff 0%,rgba(69,173,255,0) 55%),linear-gradient(180deg,#2091fd 0%,#1578ea 100%);box-shadow:0 14px 34px rgba(0,40,120,.38),inset 0 1px 0 rgba(255,255,255,.22)}
+.pass-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.pass-venue{font-size:16.5px;color:rgba(255,255,255,.92);font-weight:500;letter-spacing:.1px}
+.pass-type{font-size:28px;font-weight:600;line-height:1.15;letter-spacing:.1px;margin-top:2px}
+.qty-pill{margin-top:6px;margin-right:2px;flex:none;padding:7px 15px;border-radius:999px;border:1.6px solid rgba(255,255,255,.8);background:rgba(255,255,255,.1);font-size:16px;font-weight:600;letter-spacing:.1px;white-space:nowrap}
+.qr-wrap{display:flex;justify-content:center;margin:11px 0 9px}
+.qr-box{width:110px;height:110px;border-radius:12px;background:#fff;padding:9px;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,40,120,.22)}
+.qr-box svg{width:100%;height:100%;display:block}
+.qr-box.flash svg{animation:qrf .32s ease}
+@keyframes qrf{0%{opacity:.2;transform:scale(.965)}100%{opacity:1;transform:none}}
+.pass-bottom{display:flex;gap:14px}
+.pass-bottom>div:first-child{flex:1.15;min-width:0}
+.pass-bottom>div:last-child{flex:1;min-width:0}
+.lbl{font-size:12.5px;color:rgba(255,255,255,.85);letter-spacing:.1px}
+.val{font-size:19px;font-weight:500;line-height:1.25;margin-top:1px;letter-spacing:.1px;white-space:nowrap}
+.spacer{flex:1 1 auto;min-height:30px}
+.hint-wrap{margin:0 2px 14px;padding-top:16px;border-top:1px solid rgba(255,255,255,.3);font-size:19.5px;line-height:1.34;letter-spacing:.1px}
+.btn{display:block;width:100%;border-radius:13px;cursor:pointer;letter-spacing:.1px;transition:transform .12s ease}
+.btn:active{transform:scale(.985)}
+.btn-staff{min-height:66px;background:rgba(84,104,134,.42);border:1px solid rgba(255,255,255,.5);font-size:19px;font-weight:600;margin-bottom:12px;padding:10px 16px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.btn-redeem{min-height:66px;background:linear-gradient(180deg,#2290fc 0%,#1379ee 100%);border:0;font-size:20px;font-weight:700;padding:10px 16px;box-shadow:0 8px 22px rgba(0,70,180,.32)}
+.dots{display:flex;justify-content:center;gap:8px;padding:16px 0 2px}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.42);border:0;padding:0;cursor:pointer;transition:background .2s,transform .2s}
+.dot.on{background:#fff;transform:scale(1.15)}
+
+/* ---------- Other screens ---------- */
+.page-title{font-size:26px;font-weight:600;margin:2px 4px 18px;letter-spacing:.2px}
+.card{background:var(--card);border:1px solid var(--stroke);border-radius:16px;padding:14px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.acct-row{display:flex;align-items:center;gap:13px}
+.avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(180deg,#2f9dff,#1274e6);display:grid;place-items:center;font-weight:700;font-size:19px;flex:none}
+.acct-name{font-size:19px;font-weight:600}
+.acct-sub{font-size:14px;color:var(--muted);margin-top:2px}
+.row-btn{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:10px;padding:15px 16px;border-radius:14px;background:var(--card);border:1px solid var(--stroke);font-size:16.5px;font-weight:500;cursor:pointer}
+.row-btn:active{transform:scale(.99)}
+.row-btn span{color:var(--muted);display:flex;align-items:center}
+.points-num{font-size:44px;font-weight:700;text-align:center;margin:8px 0 2px}
+.points-sub{font-size:14.5px;color:var(--muted);text-align:center}
+.empty{color:var(--muted);font-size:14.5px;line-height:1.45;margin:14px 4px 0}
+
+/* ---------- Tab bar ---------- */
+.tabbar{position:relative;z-index:2;flex:none;display:flex;align-items:flex-end;padding:7px 4px calc(env(safe-area-inset-bottom,0px) + 5px);background:rgba(5,13,28,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid rgba(255,255,255,.05)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 0 0;border:0;background:none;color:#8ea2be;font-size:12px;letter-spacing:.1px;cursor:pointer;transition:color .15s}
+.tab.sel{color:#fff}
+.tab .ico{position:relative;width:27px;height:27px;display:grid;place-items:center}
+.tab svg{width:27px;height:27px;display:block}
+.tab-txt{line-height:1.2}
+.badge{position:absolute;top:-4px;right:-11px;min-width:19px;height:19px;border-radius:10px;background:#e2232b;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px;line-height:1}
+.newpill{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#2f9dff,#0e6fe0);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.3px;padding:2px 8px;border-radius:999px;line-height:1.25;white-space:nowrap;box-shadow:0 2px 6px rgba(0,40,120,.5)}
+
+/* ---------- Sheets & toast ---------- */
+.sheet-wrap{position:absolute;inset:0;z-index:10;display:none}
+.sheet-wrap.open{display:block}
+.sheet-bg{position:absolute;inset:0;background:rgba(3,8,18,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:fade .2s}
+.sheet{position:absolute;left:0;right:0;bottom:0;border-radius:20px 20px 0 0;background:#12264c;border-top:1px solid rgba(140,175,225,.35);padding:18px 18px calc(env(safe-area-inset-bottom,0px) + 18px);animation:up .28s cubic-bezier(.22,.9,.3,1);max-width:480px;margin:0 auto}
+@keyframes up{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet h3{margin:0 0 8px;font-size:20px;font-weight:600}
+.sheet ol{margin:0 0 14px;padding-left:20px;font-size:15.5px;line-height:1.5;color:#dbe7f6}
+.sheet ol li{margin-bottom:6px}
+.sheet-close{width:100%;min-height:52px;border-radius:12px;border:0;background:#1b84f7;color:#fff;font-size:17px;font-weight:600;cursor:pointer}
+.name-input{width:100%;height:50px;border-radius:12px;border:1px solid rgba(140,175,225,.45);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:17px;padding:0 14px;margin:4px 0 12px;outline:none}
+.name-input:focus{border-color:#3aa0ff}
+.toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 76px);transform:translate(-50%,10px);background:rgba(10,22,44,.96);border:1px solid rgba(140,175,225,.35);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20;white-space:nowrap;max-width:88%;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="scroll" id="scroll">
+
+    <!-- ================= VENUES ================= -->
+    <section id="screen-venues" class="screen active">
+      <div class="city-head">
+        <div class="city-banner"></div>
+        <div class="city-row">
+          <button class="city-btn" id="cityBtn">Columbus, OH
+            <svg viewBox="0 0 12 8" width="12" height="8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.8L6 6.2l4.5-4.4"/></svg>
+          </button>
+          <button class="send-btn" id="sendBtn" aria-label="Share">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5L10 14"/><path d="M20.5 3.5l-6.2 17-4.3-6.5L3.5 9.7z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <h2 class="sec">Events</h2>
+      <article class="event-card">
+        <div class="event-info">
+          <div class="event-title">Columbus: Hot Dog Hop Presented by Smirnoff Ice</div>
+          <div class="event-sub">Sat, Jan 30 at 6:00 PM EST</div>
+        </div>
+        <div class="poster" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <defs><linearGradient id="pb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9162b"/><stop offset=".55" stop-color="#c01026"/><stop offset="1" stop-color="#860a1b"/></linearGradient></defs>
+            <rect width="100" height="100" fill="url(#pb)"/>
+            <circle cx="50" cy="11" r="6.4" fill="#fff" opacity=".96"/>
+            <text x="50" y="10.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="2.9" font-weight="800" fill="#c8102e">HOT DOG</text>
+            <text x="50" y="14" text-anchor="middle" font-family="Arial, sans-serif" font-size="2.5" font-weight="800" fill="#c8102e">HOP</text>
+            <text x="50" y="36.5" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-size="15" font-weight="900" fill="#fff" letter-spacing=".3">COLUMBUS,</text>
+            <text x="50" y="53" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-size="16.5" font-weight="900" fill="#fff" letter-spacing="1.2">OHIO</text>
+            <g stroke-linecap="round">
+              <path d="M21 80 L10 62" stroke="#e6bd92" stroke-width="3.4" fill="none"/><rect x="2" y="55.5" width="13" height="4.6" rx="2.3" transform="rotate(-35 8.5 57.8)" fill="#f0dcb8"/><rect x="4" y="56.8" width="12" height="2.8" rx="1.4" transform="rotate(-35 10 58.2)" fill="#a2321d"/>
+              <circle cx="23" cy="72" r="5" fill="#e9c39b"/><path d="M16.5 78h13l2.5 24h-18z" fill="#c99a58"/>
+              <circle cx="43" cy="70" r="5.2" fill="#d9a877"/><path d="M47 74 L57 64" stroke="#d9a877" stroke-width="3.4" fill="none"/><rect x="51" y="59" width="13" height="4.6" rx="2.3" transform="rotate(-52 57.5 61.3)" fill="#f0dcb8"/><rect x="53" y="60.3" width="12" height="2.8" rx="1.4" transform="rotate(-52 59 61.7)" fill="#a2321d"/><path d="M36 76h14l2.5 26h-19z" fill="#e9dcc2"/>
+              <circle cx="62" cy="71" r="5" fill="#e8bd92"/><path d="M55 77h13l2.5 25h-18z" fill="#b9773a"/><path d="M57 77 L47 67" stroke="#e8bd92" stroke-width="3.4" fill="none"/><rect x="40.5" y="62" width="13" height="4.6" rx="2.3" transform="rotate(-48 47 64.3)" fill="#f0dcb8"/><rect x="42.5" y="63.3" width="12" height="2.8" rx="1.4" transform="rotate(-48 48.5 64.7)" fill="#a2321d"/>
+              <circle cx="81" cy="72" r="5" fill="#cfa274"/><path d="M74 78h13l2.5 24h-18z" fill="#dcc092"/><path d="M85 76 L95 65" stroke="#cfa274" stroke-width="3.4" fill="none"/><rect x="88" y="60" width="13" height="4.6" rx="2.3" transform="rotate(-58 94.5 62.3)" fill="#f0dcb8"/><rect x="90" y="61.3" width="12" height="2.8" rx="1.4" transform="rotate(-58 96 62.7)" fill="#a2321d"/>
+            </g>
+            <rect y="86" width="100" height="14" fill="#6e0815" opacity=".55"/>
+          </svg>
+        </div>
+      </article>
+
+      <h2 class="sec">Venues</h2>
+      <div class="venue-list">
+        <button class="venue" data-v="0">
+          <span class="thumb" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3a8ad"/><stop offset=".55" stop-color="#6e7379"/><stop offset="1" stop-color="#3f4348"/></linearGradient></defs><rect width="100" height="100" fill="url(#gm)"/><g transform="translate(50 50) rotate(-5)"><text x="0" y="-7" text-anchor="middle" font-family="Arial Black, Impact, Arial, sans-serif" font-weight="900" font-size="27" fill="#f5f5f2" letter-spacing="1">MID</text><rect x="-21" y="-1" width="42" height="4.6" rx="1" fill="#d91f26"/><text x="0" y="28" text-anchor="middle" font-family="Arial Black, Impact, Arial, sans-serif" font-weight="900" font-size="27" fill="#f5f5f2" letter-spacing="1">WAY</text></g></svg></span>
+          <span class="venue-meta"><span class="venue-name">Midway</span><span class="venue-addr">1728 N High St, Columbus</span></span>
+        </button>
+        <button class="venue" data-v="1">
+          <span class="thumb" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><radialGradient id="ge" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#4a4638"/><stop offset=".6" stop-color="#2a2b24"/><stop offset="1" stop-color="#15160f"/></radialGradient><filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="100" height="100" fill="url(#ge)"/><g filter="url(#glow)" stroke="#9dff3c" fill="none" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><path d="M66 46 L75 23 L86 27 L80 34"/><path d="M75 23 L77 16"/><ellipse cx="49" cy="48" rx="21" ry="11"/><path d="M32 55 L30 76"/><path d="M39 58 L38 78"/><path d="M58 57 L61 77"/><path d="M65 54 L68 75"/><path d="M28 44 Q19 48 17 59"/></g><text x="50" y="13" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="8.5" fill="#9dff3c" letter-spacing=".6" filter="url(#glow)">ETHYL &amp; TANK</text></svg></span>
+          <span class="venue-meta"><span class="venue-name">Ethyl &amp; Tank</span><span class="venue-addr">19 E 13th Ave, Columbus</span></span>
+        </button>
+        <button class="venue" data-v="-1">
+          <span class="thumb" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a2a6aa"/><stop offset=".5" stop-color="#72767a"/><stop offset="1" stop-color="#4a4d51"/></linearGradient></defs><rect width="100" height="100" fill="url(#gb)"/><g transform="translate(50 50)"><rect x="-36" y="-36" width="72" height="72" fill="none" stroke="#f2f2ef" stroke-width="1.6"/><rect x="-30" y="-30" width="60" height="28" fill="#f2f2ef"/><text x="0" y="-9" text-anchor="middle" font-family="Arial Black, Impact, Arial, sans-serif" font-weight="900" font-size="23" fill="#151515">BIG</text><rect x="-30" y="2" width="60" height="30" fill="#111"/><text x="0" y="26" text-anchor="middle" font-family="Arial Black, Impact, Arial, sans-serif" font-weight="900" font-size="23" fill="#f5f5f2">BAR</text></g></svg></span>
+          <span class="venue-meta"><span class="venue-name">Big Bar Rooftop</span><span class="venue-addr">1716 N High St, Columbus</span></span>
+        </button>
+        <button class="venue" data-v="-1">
+          <span class="thumb" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="go" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b533c"/><stop offset=".6" stop-color="#3f2f21"/><stop offset="1" stop-color="#1e1610"/></linearGradient></defs><rect width="100" height="100" fill="url(#go)"/><rect x="0" y="0" width="100" height="40" fill="#c98a4a" opacity=".18"/><g transform="translate(4 -3)"><circle cx="40" cy="42" r="23" fill="#e01a1d"/><text x="40" y="55" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-weight="700" font-size="34" fill="#fff">O</text><path d="M64 30 L82 25 L76 40 Z" fill="#e01a1d"/><ellipse cx="73" cy="34" rx="7" ry="4.4" fill="#fff" transform="rotate(-14 73 34)"/></g><text x="50" y="90" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-weight="700" font-size="19" fill="#f4f1ea" letter-spacing="1.5">Lane</text></svg></span>
+          <span class="venue-meta"><span class="venue-name">The O on Lane</span><span class="venue-addr">352 W Lane Ave, Columbus</span></span>
+        </button>
+        <button class="venue" data-v="-1">
+          <span class="thumb" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a8278"/><stop offset=".5" stop-color="#5d564c"/><stop offset="1" stop-color="#352f28"/></linearGradient></defs><rect width="100" height="100" fill="url(#gh)"/><g opacity=".25" stroke="#1d1a16" stroke-width="2"><path d="M0 22 H100 M0 42 H100 M0 62 H100 M0 82 H100"/></g><path d="M29 30 V54 a21 21 0 0 0 42 0 V30" fill="none" stroke="#f3f1ea" stroke-width="9" stroke-linecap="round"/><text x="50" y="46" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="7.2" fill="#fff" letter-spacing=".4">THE</text><text x="50" y="56.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="8.2" fill="#fff" letter-spacing=".1">HORSESHOE</text></svg></span>
+          <span class="venue-meta"><span class="venue-name">The Horseshoe</span><span class="venue-addr">411 Woody Hayes Dr, Columbus</span></span>
+        </button>
+        <button class="venue" data-v="-1">
+          <span class="thumb" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4331"/><stop offset=".55" stop-color="#3a2a1e"/><stop offset="1" stop-color="#1c130d"/></linearGradient><radialGradient id="lv" cx=".5" cy=".2" r=".7"><stop offset="0" stop-color="#ffb85c" stop-opacity=".55"/><stop offset="1" stop-color="#ffb85c" stop-opacity="0"/></radialGradient></defs><rect width="100" height="100" fill="url(#gv)"/><rect width="100" height="100" fill="url(#lv)"/><g fill="#e8d9c0" opacity=".5"><circle cx="14" cy="14" r="1.6"/><circle cx="32" cy="10" r="1.4"/><circle cx="52" cy="15" r="1.6"/><circle cx="72" cy="10" r="1.4"/><circle cx="88" cy="16" r="1.6"/></g><text x="10" y="48" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="23" fill="#f7f3ec" letter-spacing=".4">VICTORY</text><text x="10" y="73" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="23" fill="#f7f3ec" letter-spacing=".4">LAP</text><text x="58" y="71" font-family="Arial, sans-serif" font-weight="700" font-size="6.4" fill="#e9d7be" letter-spacing=".3">COLUMBUS</text><rect x="0" y="84" width="100" height="16" fill="#7a1f18"/><g fill="#e8b25a" opacity=".75"><rect x="4" y="88" width="26" height="3" rx="1.5"/><rect x="36" y="92" width="30" height="3" rx="1.5"/><rect x="72" y="87" width="24" height="3" rx="1.5"/></g></svg></span>
+          <span class="venue-meta"><span class="venue-name">Victory Lap - Columbus</span><span class="venue-addr">200 W Lane Ave, Columbus</span></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= MY PASSES ================= -->
+    <section id="screen-passes" class="screen">
+      <div class="passes-head">
+        <h1>My Passes</h1>
+        <span class="clock" id="clock"></span>
+      </div>
+
+      <div class="carousel" id="carousel">
+        <div class="track" id="track">
+          <div class="slide">
+            <article class="pass-card" data-pass="0">
+              <div class="pass-top">
+                <div>
+                  <div class="pass-venue">Midway</div>
+                  <div class="pass-type">LineSkip (Thurs)</div>
+                </div>
+                <div class="qty-pill">Qty 1</div>
+              </div>
+              <div class="qr-wrap"><div class="qr-box" data-pass="0"><svg class="qr" data-qr="0" aria-label="QR code"></svg></div></div>
+              <div class="pass-bottom">
+                <div><div class="lbl">Passholder</div><div class="val" data-holder>Michael Rogowski</div></div>
+                <div><div class="lbl">Expires at</div><div class="val">Jan 1, 4:00 AM</div></div>
+              </div>
+            </article>
+          </div>
+          <div class="slide">
+            <article class="pass-card" data-pass="1">
+              <div class="pass-top">
+                <div>
+                  <div class="pass-venue">Ethyl &amp; Tank</div>
+                  <div class="pass-type">LineSkip (Fri)</div>
+                </div>
+                <div class="qty-pill">Qty 1</div>
+              </div>
+              <div class="qr-wrap"><div class="qr-box" data-pass="1"><svg class="qr" data-qr="1" aria-label="QR code"></svg></div></div>
+              <div class="pass-bottom">
+                <div><div class="lbl">Passholder</div><div class="val" data-holder>Michael Rogowski</div></div>
+                <div><div class="lbl">Expires at</div><div class="val">Jan 2, 4:00 AM</div></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+      <div class="hint-wrap">Show pass to door staff to redeem. Only door staff should redeem.</div>
+      <button class="btn btn-staff" id="staffBtn">I am the venue staff or bartender</button>
+      <button class="btn btn-redeem" id="redeemBtn">How to redeem this pass</button>
+      <div class="dots" id="dots"><button class="dot on" data-dot="0" aria-label="Pass 1"></button><button class="dot" data-dot="1" aria-label="Pass 2"></button></div>
+    </section>
+
+    <!-- ================= POINTS ================= -->
+    <section id="screen-points" class="screen">
+      <h1 class="page-title">Points</h1>
+      <div class="card">
+        <div class="points-num">0</div>
+        <div class="points-sub">Check in at venues to start earning points.</div>
+      </div>
+      <p class="empty">Points post after your pass is scanned at the door.</p>
+    </section>
+
+    <!-- ================= DROPS ================= -->
+    <section id="screen-drops" class="screen">
+      <h1 class="page-title">Drops</h1>
+      <div class="card"><div class="points-sub" style="padding:14px 4px">No drops right now — check back before the weekend.</div></div>
+    </section>
+
+    <!-- ================= ACCOUNT ================= -->
+    <section id="screen-account" class="screen">
+      <h1 class="page-title">Account</h1>
+      <div class="card acct-row">
+        <div class="avatar">MR</div>
+        <div><div class="acct-name" data-holder>Michael Rogowski</div><div class="acct-sub">Columbus, OH</div></div>
+      </div>
+      <button class="row-btn" id="toPasses">My Passes
+        <span><svg viewBox="0 0 10 16" width="9" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l6 6-6 6"/></svg></span>
+      </button>
+      <button class="row-btn" id="editNameBtn">Edit passholder name
+        <span><svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2.6l2.8 2.8L6 14.8 2.6 15.4 3.2 12z"/></svg></span>
+      </button>
+      <p class="empty">Demo build · passes stay on this device.</p>
+    </section>
+  </div>
+
+  <nav class="tabbar" id="tabbar" aria-label="Tabs"></nav>
+
+  <!-- Sheets -->
+  <div class="sheet-wrap" id="sheetRedeem" role="dialog" aria-modal="true">
+    <div class="sheet-bg" data-close></div>
+    <div class="sheet">
+      <h3>How to redeem this pass</h3>
+      <ol>
+        <li>Walk up to the door staff at the venue.</li>
+        <li>Tap the QR code to refresh it, then show your phone to staff to scan.</li>
+        <li>Staff confirm the pass and let you skip the line. One entry per pass.</li>
+      </ol>
+      <button class="sheet-close" data-close>Got it</button>
+    </div>
+  </div>
+  <div class="sheet-wrap" id="sheetName" role="dialog" aria-modal="true">
+    <div class="sheet-bg" data-close></div>
+    <div class="sheet">
+      <h3>Passholder name</h3>
+      <input class="name-input" id="nameInput" maxlength="28" autocomplete="name" placeholder="Your name">
+      <button class="sheet-close" id="nameSave">Save name</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  var state = { screen: 'venues', pass: 0, holder: lsGet('ll_holder') || 'Michael Rogowski' };
+
+  var ICONS = {
+    venues: function (on) {
+      return on
+        ? '<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="11.2" fill="currentColor"/><path d="M19.2 8.8l-3 7.4-7.4 3 3-7.4z" fill="#0b1a34"/></svg>'
+        : '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="14" cy="14" r="10.3"/><path d="M18.4 9.6l-2.6 6.2-6.2 2.6 2.6-6.2z"/></svg>';
+    },
+    passes: function (on) {
+      var d = 'M5.2 9.1A2.1 2.1 0 017.3 7h13.4a2.1 2.1 0 012.1 2.1v2.2a2.3 2.3 0 000 5.4v2.2a2.1 2.1 0 01-2.1 2.1H7.3a2.1 2.1 0 01-2.1-2.1v-2.2a2.3 2.3 0 000-5.4z';
+      return on
+        ? '<svg viewBox="0 0 28 28"><path d="' + d + '" fill="currentColor"/><path d="M17.4 9.6v8.8" stroke="#0b1a34" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="1.5 2.6"/></svg>'
+        : '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="' + d + '"/><path d="M17.4 9.6v8.8" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1.5 2.6"/></svg>';
+    },
+    points: function () {
+      return '<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="11.4" fill="#1a8bf4"/><g transform="translate(14 14) skewX(-8) translate(-14 -14)"><path d="M11.6 8.2h3.1v8.6h4.6v2.7h-7.7z" fill="#fff"/></g></svg>';
+    },
+    drops: function () {
+      return '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4.6" y="11.3" width="11.4" height="12.4" rx="2.3" transform="rotate(-14 10.3 17.5)"/><rect x="11.2" y="5.3" width="11.4" height="12.4" rx="2.3" transform="rotate(-14 16.9 11.5)"/></svg>';
+    },
+    signin: function () {
+      return '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 5H21a2.4 2.4 0 012.4 2.4v13.2A2.4 2.4 0 0121 23h-5.5"/><path d="M5 14h11.5"/><path d="M12.6 9.6L17 14l-4.4 4.4"/></svg>';
+    },
+    account: function () {
+      return '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="14" cy="9.4" r="4.2"/><path d="M5.6 22.8c1.3-3.9 4.4-5.9 8.4-5.9s7.1 2 8.4 5.9"/></svg>';
+    }
+  };
+
+  /* ---------- tab bar ---------- */
+  function renderTabs() {
+    var s = state.screen, onVenues = s === 'venues';
+    var items = [
+      { id: 'venues', label: 'Venues', ico: ICONS.venues(s === 'venues'), sel: s === 'venues' },
+      { id: 'passes', label: 'My Passes', ico: ICONS.passes(s === 'passes'), sel: s === 'passes', badge: !onVenues },
+      { id: 'points', label: 'Points', ico: ICONS.points(), sel: s === 'points', isNew: !onVenues },
+      { id: 'drops', label: 'Drops', ico: ICONS.drops(), sel: s === 'drops' },
+      onVenues
+        ? { id: 'account', label: 'Sign In', ico: ICONS.signin(), sel: false }
+        : { id: 'account', label: 'Account', ico: ICONS.account(), sel: s === 'account' }
+    ];
+    $('#tabbar').innerHTML = items.map(function (it) {
+      return '<button class="tab' + (it.sel ? ' sel' : '') + '" data-tab="' + it.id + '">' +
+        '<span class="ico">' + it.ico + (it.badge ? '<span class="badge">1</span>' : '') + (it.isNew ? '<span class="newpill">NEW</span>' : '') + '</span>' +
+        '<span class="tab-txt">' + it.label + '</span></button>';
+    }).join('');
+  }
+
+  function go(id) {
+    state.screen = id;
+    $$('.screen').forEach(function (el) { el.classList.toggle('active', el.id === 'screen-' + id); });
+    renderTabs();
+    var sc = $('#scroll'); if (sc) sc.scrollTop = 0;
+    if (id === 'passes') drawQR(state.pass, true);
+  }
+
+  /* ---------- pass carousel ---------- */
+  function setPass(i, silent) {
+    state.pass = ((i % 2) + 2) % 2;
+    $('#track').style.transform = 'translateX(-' + (state.pass * 100) + '%)';
+    $$('#dots .dot').forEach(function (d, k) { d.classList.toggle('on', k === state.pass); });
+    if (!silent) drawQR(state.pass, true);
+  }
+
+  /* ---------- QR (changes every few seconds) ---------- */
+  function buildQR(size, seed) {
+    var g = [], used = [], r, c;
+    for (r = 0; r < size; r++) { g.push(new Uint8Array(size)); used.push(new Uint8Array(size)); }
+    function set(rr, cc, v) { if (rr < 0 || cc < 0 || rr >= size || cc >= size) return; g[rr][cc] = v; used[rr][cc] = 1; }
+    function finder(r0, c0) {
+      for (var rr = -1; rr <= 7; rr++) for (var cc = -1; cc <= 7; cc++) {
+        var v = 0, inB = rr >= 0 && rr <= 6 && cc >= 0 && cc <= 6;
+        if (inB) {
+          var edge = rr === 0 || rr === 6 || cc === 0 || cc === 6;
+          var core = rr >= 2 && rr <= 4 && cc >= 2 && cc <= 4;
+          v = (edge || core) ? 1 : 0;
+        }
+        set(r0 + rr, c0 + cc, v);
+      }
+    }
+    finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
+    for (var i = 8; i < size - 8; i++) { set(6, i, i % 2 === 0 ? 1 : 0); set(i, 6, i % 2 === 0 ? 1 : 0); }
+    var a = size - 7;
+    for (r = -2; r <= 2; r++) for (c = -2; c <= 2; c++) set(a + r, a + c, Math.max(Math.abs(r), Math.abs(c)) !== 1 ? 1 : 0);
+    set(size - 8, 8, 1);
+    for (i = 0; i < 9; i++) { if (!used[8][i]) set(8, i, 0); if (!used[i][8]) set(i, 8, 0); }
+    for (i = 0; i < 8; i++) { if (!used[8][size - 1 - i]) set(8, size - 1 - i, 0); if (!used[size - 1 - i][8]) set(size - 1 - i, 8, 0); }
+    var s = (seed >>> 0) || 1;
+    function rnd() { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }
+    for (r = 0; r < size; r++) for (c = 0; c < size; c++) if (!used[r][c]) g[r][c] = rnd() < 0.5 ? 1 : 0;
+    return g;
+  }
+
+  function drawQR(idx, flash) {
+    var size = 29;
+    var seed = (Date.now() ^ Math.floor((Math.random() * 1e9))) >>> 0;
+    var g = buildQR(size, seed);
+    var svg = $('[data-qr="' + idx + '"]');
+    if (!svg) return;
+    var d = '';
+    for (var r = 0; r < size; r++) for (var c = 0; c < size; c++) if (g[r][c]) d += 'M' + c + ' ' + r + 'h1v1h-1z';
+    svg.setAttribute('viewBox', '0 0 ' + size + ' ' + size);
+    svg.innerHTML = '<path d="' + d + '" fill="#0a0a0c" shape-rendering="crispEdges"/>';
+    if (flash) {
+      var box = svg.parentElement;
+      box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash');
+    }
+  }
+
+  /* ---------- clock ---------- */
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function ordinal(n) { var t = n % 100; if (t >= 11 && t <= 13) return 'th'; return ['th', 'st', 'nd', 'rd'][n % 10] || 'th'; }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function tickClock() {
+    var d = new Date();
+    var h = d.getHours(), ap = h >= 12 ? 'PM' : 'AM', h12 = h % 12 || 12;
+    $('#clock').textContent = MONTHS[d.getMonth()] + ' ' + d.getDate() + ordinal(d.getDate()) + ' ' +
+      h12 + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) + ' ' + ap;
+  }
+
+  /* ---------- holder name ---------- */
+  function initials(n) {
+    return n.trim().split(/\s+/).map(function (w) { return w.charAt(0); }).slice(0, 2).join('').toUpperCase() || '?';
+  }
+  function applyHolder() {
+    $$('[data-holder]').forEach(function (e) { e.textContent = state.holder; });
+    $$('.avatar').forEach(function (e) { e.textContent = initials(state.holder); });
+    var inp = $('#nameInput'); if (inp) inp.value = state.holder;
+  }
+
+  /* ---------- sheets & toast ---------- */
+  function openSheet(id) { $('#' + id).classList.add('open'); }
+  function closeSheets() { $$('.sheet-wrap').forEach(function (s) { s.classList.remove('open'); }); }
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1900);
+  }
+
+  /* ---------- events ---------- */
+  $('#tabbar').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tab]'); if (b) go(b.dataset.tab);
+  });
+  $$('.sheet-wrap').forEach(function (w) {
+    w.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) closeSheets(); });
+  });
+  $('#cityBtn').addEventListener('click', function () { toast('Columbus, OH is the city in this build.'); });
+  $('#sendBtn').addEventListener('click', function () { toast('Share LineLeap with friends.'); });
+
+  $$('.venue').forEach(function (v) {
+    v.addEventListener('click', function () {
+      var idx = parseInt(v.dataset.v, 10);
+      if (idx >= 0) { setPass(idx, true); go('passes'); }
+      else toast('No LineSkip pass for this venue yet.');
+    });
+  });
+
+  $('#staffBtn').addEventListener('click', function () { toast('Staff scanner opens on venue devices.'); });
+  $('#redeemBtn').addEventListener('click', function () { openSheet('sheetRedeem'); });
+
+  $$('.qr-box').forEach(function (box) {
+    box.addEventListener('click', function () { drawQR(parseInt(box.dataset.pass, 10), true); });
+  });
+
+  $('#dots').addEventListener('click', function (e) {
+    var d = e.target.closest('[data-dot]'); if (d) setPass(parseInt(d.dataset.dot, 10));
+  });
+
+  var tx = 0, ty = 0, tracking = false;
+  var car = $('#carousel');
+  car.addEventListener('touchstart', function (e) { tracking = true; tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  car.addEventListener('touchend', function (e) {
+    if (!tracking) return; tracking = false;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4) setPass(state.pass + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  $$('#screen-passes [data-holder]').forEach(function (h) {
+    h.addEventListener('dblclick', function () { openSheet('sheetName'); setTimeout(function () { $('#nameInput').focus(); }, 60); });
+  });
+
+  $('#toPasses').addEventListener('click', function () { go('passes'); });
+  $('#editNameBtn').addEventListener('click', function () { openSheet('sheetName'); setTimeout(function () { $('#nameInput').focus(); }, 60); });
+  $('#nameSave').addEventListener('click', function () {
+    var v = $('#nameInput').value.trim();
+    if (v) { state.holder = v; lsSet('ll_holder', v); applyHolder(); toast('Name updated'); }
+    closeSheets();
+  });
+  $('#nameInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('#nameSave').click(); });
+
+  /* ---------- boot ---------- */
+  applyHolder();
+  renderTabs();
+  setPass(0, true);
+  drawQR(0, false);
+  drawQR(1, false);
+  tickClock();
+  setInterval(tickClock, 500);
+  setInterval(function () {
+    if (state.screen === 'passes' && !document.hidden) drawQR(state.pass, true);
+  }, 4500);
+})();
+</script>
+</body>
+</html>
